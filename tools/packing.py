@@ -166,6 +166,54 @@ def collect_images(doc):
     return [k[1] for k in keep]
 
 
+def _text_rot(page):
+    """Góc xoay để chữ trên trang nằm ngang (trang quét/ghép bị xoay 90°)."""
+    from collections import Counter
+    c = Counter()
+    for b in page.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            dx, dy = ln["dir"]
+            c[(round(dx), round(dy))] += sum(len(sp["text"].strip()) for sp in ln["spans"])
+    d = c.most_common(1)[0][0] if c else (1, 0)
+    return {(1, 0): 0, (0, 1): 90, (0, -1): -90, (-1, 0): 180}.get(d, 0)
+
+
+def _trim_white(im, thr=235, pad=8):
+    """Cắt bỏ lề trắng (bản scan có khoảng trắng lớn phía trên/dưới)."""
+    g = im.convert("L").point(lambda v: 255 if v < thr else 0)
+    box = g.getbbox()
+    if not box:
+        return im
+    x0, y0, x1, y1 = box
+    if (x1 - x0) * (y1 - y0) > 0.97 * im.width * im.height:
+        return im
+    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+
+
+def render_photo_area(doc, dpi=170):
+    """PDF không theo mẫu hướng dẫn tiếng Việt (bản gốc chữ Trung, ảnh ghép nhiều mảnh): chụp nguyên vùng chứa ảnh của từng trang,
+    giữ cả số đánh dấu vẽ đè lên ảnh, rồi xoay cho đúng chiều theo hướng chữ trên trang."""
+    import fitz
+    from PIL import Image
+    out = []
+    for p in doc:
+        rects = [r for info in p.get_images(full=True) for r in p.get_image_rects(info[0])]
+        rects = [r for r in rects if r.width > 40 and r.height > 40]
+        if not rects:
+            continue
+        clip = fitz.Rect(rects[0])
+        for r in rects[1:]:
+            clip |= r
+        clip &= p.rect
+        pix = p.get_pixmap(dpi=dpi, clip=clip)
+        im = Image.open(io.BytesIO(pix.tobytes("png")))
+        ang = _text_rot(p)
+        if ang:
+            im = im.rotate(ang, expand=True)
+        out.append(_trim_white(im))
+    return out
+
+
 def _save_webp(im, dest, max_side=1400, quality=78):
     from PIL import Image
     im = im.convert("RGB")
@@ -252,7 +300,8 @@ def build_packing(pack_dir, out_dir, models, report):
                     materials += mt
                     legend += lg
                     notes += nt
-            images = collect_images(doc)
+            is_guide = any("Vật liệu và quy cách" in _nfc(p.get_text()) or "HƯỚNG DẪN ĐÓNG GÓI" in _nfc(p.get_text()) for p in doc)
+            images = collect_images(doc) if is_guide else render_photo_area(doc)
             doc.close()
             if pics:  # ảnh rời bổ sung cùng model
                 from PIL import Image
