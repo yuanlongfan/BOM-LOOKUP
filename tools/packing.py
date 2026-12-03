@@ -286,7 +286,7 @@ def build_packing(pack_dir, out_dir, models, report):
                     im = im.rotate(ang, expand=True)
                 dest = out_dir / f"{m}-{i}.webp"
                 total += _save_webp(im, dest)
-                outs.append(f"PACKING_WEB/{m}-{i}.webp")
+                outs.append(f"PACKING_WEB/{m}-{i}.webp?v=" + hashlib.md5(dest.read_bytes()).hexdigest()[:8])  # đổi ảnh -> đổi link, trình duyệt không dùng ảnh cũ
             result[m] = {"imgs": outs, "materials": [], "legend": [], "notes": [], "company": "", "src": ", ".join(f.name for f in pics)}
             continue
         f = pdfs[0]
@@ -319,7 +319,7 @@ def build_packing(pack_dir, out_dir, models, report):
                 im = im.rotate(ang, expand=True)
             dest = out_dir / f"{m}-{i}.webp"
             total += _save_webp(im, dest)
-            outs.append(f"PACKING_WEB/{m}-{i}.webp")
+            outs.append(f"PACKING_WEB/{m}-{i}.webp?v=" + hashlib.md5(dest.read_bytes()).hexdigest()[:8])  # đổi ảnh -> đổi link, trình duyệt không dùng ảnh cũ
         result[m] = {"imgs": outs, "materials": materials, "legend": legend, "notes": notes, "company": company, "src": ", ".join([f.name] + [x.name for x in pics])}
     missing = sorted(models - set(result))
     report.append(f"Đóng gói: {len(result)}/{len(models)} model có hướng dẫn; ảnh WebP {total / 1048576:.1f} MB ({sum(len(v['imgs']) for v in result.values())} ảnh)")
