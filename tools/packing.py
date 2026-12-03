@@ -204,12 +204,44 @@ def build_packing(pack_dir, out_dir, models, report):
     import fitz
     shutil.rmtree(out_dir, ignore_errors=True)
     total, errors = 0, []
-    pdfs = sorted(pack_dir.glob("*.pdf"))
-    unknown = [p.stem for p in pdfs if p.stem not in models]
-    for f in pdfs:
-        m = f.stem
-        if m not in models:
+    # mỗi model: <model>.pdf (hướng dẫn) và/hoặc ảnh rời <model>.jpg/.png/.webp (hoặc <model>-2.jpg ...)
+    IMG = {".jpg", ".jpeg", ".png", ".webp"}
+    files = sorted(p for p in pack_dir.iterdir() if p.is_file() and (p.suffix.lower() == ".pdf" or p.suffix.lower() in IMG))
+    def model_of(p):
+        st = p.stem
+        if st in models:
+            return st
+        b = re.sub(r"[-_ ]\d+$", "", st)  # F454L-2.jpg -> F454L
+        return b if b in models else None
+    unknown = sorted({p.stem for p in files if not model_of(p)})
+    by_model = {}
+    for f in files:
+        m = model_of(f)
+        if m:
+            by_model.setdefault(m, []).append(f)
+    for m, fs in sorted(by_model.items()):
+        pdfs = [f for f in fs if f.suffix.lower() == ".pdf"]
+        pics = [f for f in fs if f.suffix.lower() in IMG]
+        if not pdfs:
+            try:
+                from PIL import Image
+                images = [Image.open(f) for f in pics]
+                for im in images:
+                    im.load()
+            except Exception as e:  # noqa
+                errors.append(f"{m}: {e!r}")
+                continue
+            outs = []
+            for i, im in enumerate(images, 1):
+                ang = ROT.get(f"{m}-{i}")
+                if ang:
+                    im = im.rotate(ang, expand=True)
+                dest = out_dir / f"{m}-{i}.webp"
+                total += _save_webp(im, dest)
+                outs.append(f"PACKING_WEB/{m}-{i}.webp")
+            result[m] = {"imgs": outs, "materials": [], "legend": [], "notes": [], "company": "", "src": ", ".join(f.name for f in pics)}
             continue
+        f = pdfs[0]
         try:
             doc = fitz.open(str(f))
             materials, legend, notes, company = [], [], [], ""
@@ -222,6 +254,12 @@ def build_packing(pack_dir, out_dir, models, report):
                     notes += nt
             images = collect_images(doc)
             doc.close()
+            if pics:  # ảnh rời bổ sung cùng model
+                from PIL import Image
+                for pf in pics:
+                    im = Image.open(pf)
+                    im.load()
+                    images.append(im)
         except Exception as e:  # noqa
             errors.append(f"{f.name}: {e!r}")
             continue
@@ -233,10 +271,10 @@ def build_packing(pack_dir, out_dir, models, report):
             dest = out_dir / f"{m}-{i}.webp"
             total += _save_webp(im, dest)
             outs.append(f"PACKING_WEB/{m}-{i}.webp")
-        result[m] = {"imgs": outs, "materials": materials, "legend": legend, "notes": notes, "company": company, "src": f.name}
+        result[m] = {"imgs": outs, "materials": materials, "legend": legend, "notes": notes, "company": company, "src": ", ".join([f.name] + [x.name for x in pics])}
     missing = sorted(models - set(result))
     report.append(f"Đóng gói: {len(result)}/{len(models)} model có hướng dẫn; ảnh WebP {total / 1048576:.1f} MB ({sum(len(v['imgs']) for v in result.values())} ảnh)")
-    report.append("Đóng gói - model chưa có file PDF: " + str(missing))
+    report.append("Đóng gói - model chưa có file PDF/ảnh: " + str(missing))
     report.append("Đóng gói - file không khớp model nào (bỏ qua): " + str(unknown))
     report.append("Đóng gói - có bảng vật liệu: %d model; có chú thích số: %d model; có lưu ý: %d model" % (
         sum(1 for v in result.values() if v["materials"]), sum(1 for v in result.values() if v["legend"]), sum(1 for v in result.values() if v["notes"])))
