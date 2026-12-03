@@ -9,12 +9,12 @@ Không có tem dây đèn: ['F518L', 'F519L', 'F753', 'INS54', 'INS62', 'TMPH44'
 Tem dây đèn suy từ dây nguồn: []
 Dây nguồn số dây lạ (khác 2/3): []
 Tụ không tách được µF/V: []
-Ảnh nhúng: 65/67 model (0.4 MB); ảnh không khớp model nào: ['162057L.jpg', 'F535L.jpg', 'F581L.jpg', 'TOP52.webp']
-Chưa có ảnh (2): ['BRX52', 'F454L']
+Ảnh nhúng: 67/67 model (0.5 MB); ảnh không khớp model nào: ['162057L.jpg', 'F535L.jpg', 'F581L.jpg', 'TOP52.webp']
+Chưa có ảnh (0): []
 Từ điển: 869 mục. Độ phủ tên (品名): 99.9%; quy cách (規格): 99.7%
 30 cụm chưa dịch nhiều nhất: 隱×8, 式×8, 帶×7, 環×5, 質×5, 紋×4, 直×4, 胞胎×4, 誼提×4, 圓×3, 金×3, 脫×3, 和×3, 另一端×3, 鉚×2, 面碗公×2, 筒×2, 雜項×2, 銹鋼×2, 身×2, 面×2, 毫米×2, 自×2, 繼電器×2, 霧狀×2, 溫×2, 驅動器×2, 霧面×2, 書×2, 一端×2
-Đóng gói: 46/67 model có hướng dẫn; ảnh WebP 7.5 MB (58 ảnh)
-Đóng gói - model chưa có file PDF: ['BRD52', 'BRX52', 'END52-NEW', 'F448L', 'F454L', 'F517L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'OP119', 'OP52', 'P101', 'P104', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
+Đóng gói: 49/67 model có hướng dẫn; ảnh WebP 7.9 MB (65 ảnh)
+Đóng gói - model chưa có file PDF: ['END52-NEW', 'F448L', 'F454L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'OP119', 'OP52', 'P101', 'P104', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
 Đóng gói - file không khớp model nào (bỏ qua): []
 Đóng gói - có bảng vật liệu: 24 model; có chú thích số: 20 model; có lưu ý: 15 model
 Đóng gói - không có ảnh: []
