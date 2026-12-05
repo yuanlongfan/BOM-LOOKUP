@@ -255,7 +255,12 @@ def build_packing(pack_dir, out_dir, models, report):
     # mỗi model: <model>.pdf (hướng dẫn) và/hoặc ảnh rời <model>.jpg/.png/.webp (hoặc <model>-2.jpg ...)
     IMG = {".jpg", ".jpeg", ".png", ".webp"}
     files = sorted(p for p in pack_dir.iterdir() if p.is_file() and (p.suffix.lower() == ".pdf" or p.suffix.lower() in IMG))
+    # thư mục con mang tên model (vd PACKING\P104\P104-1.jpg): lấy các ảnh/PDF bên trong, gán cho model đó
+    for d in sorted(p for p in pack_dir.iterdir() if p.is_dir() and p.name in models):
+        files += sorted(f for f in d.rglob("*") if f.is_file() and (f.suffix.lower() == ".pdf" or f.suffix.lower() in IMG))
     def model_of(p):
+        if p.parent != pack_dir and p.parent.name in models:
+            return p.parent.name
         st = p.stem
         if st in models:
             return st
