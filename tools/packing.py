@@ -214,6 +214,58 @@ def render_photo_area(doc, dpi=170):
     return out
 
 
+def pptx_images(path):
+    """Ảnh từng trang chiếu của file PowerPoint. Ưu tiên xuất nguyên trang bằng PowerPoint (giữ chữ, mũi tên),
+    nếu máy không có PowerPoint thì lấy các ảnh nhúng trong file."""
+    import subprocess
+    import tempfile
+    import zipfile
+    from PIL import Image
+    out = []
+    tmp = Path(tempfile.mkdtemp(prefix="pk_ppt_"))
+    ps = (
+        "$ErrorActionPreference='Stop';"
+        "$pp=New-Object -ComObject PowerPoint.Application;"
+        f"$p=$pp.Presentations.Open('{path}',$true,$false,$false);"
+        "$i=0;foreach($s in $p.Slides){$i++;"
+        f"$s.Export('{tmp}\\slide'+('{{0:D3}}' -f $i)+'.png','PNG',1600,900)}};"
+        "$p.Close();$pp.Quit()"
+    )
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], check=True, timeout=300,
+                       capture_output=True)
+        for f in sorted(tmp.glob("slide*.png")):
+            im = Image.open(f)
+            im.load()
+            out.append(im)
+    except Exception:  # noqa  (không có PowerPoint) -> ảnh nhúng
+        out = []
+    if not out and path.suffix.lower() == ".pptx":
+        with zipfile.ZipFile(path) as z:
+            for n in sorted(z.namelist()):
+                if n.startswith("ppt/media/") and Path(n).suffix.lower() in (".jpg", ".jpeg", ".png"):
+                    im = Image.open(io.BytesIO(z.read(n)))
+                    im.load()
+                    if im.width >= 300 and im.height >= 300:
+                        out.append(im)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
+def _load_notes():
+    """tools/dong_goi_ghichu.csv: model, ghi_chu (lưu ý đóng gói bổ sung, tiếng Việt; mỗi dòng một ý)."""
+    import csv
+    d = {}
+    f = Path(__file__).resolve().parent / "dong_goi_ghichu.csv"
+    if f.exists():
+        with open(f, encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                m, t = (r.get("model") or "").strip(), (r.get("ghi_chu") or "").strip()
+                if m and t:
+                    d.setdefault(m, []).append(t)
+    return d
+
+
 def _save_webp(im, dest, max_side=1400, quality=78):
     from PIL import Image
     im = im.convert("RGB")
@@ -240,6 +292,7 @@ def _load_rot():
 
 
 ROT = _load_rot()
+NOTES = _load_notes()
 
 
 # ----------------------------------------------------------------- chính
@@ -254,10 +307,11 @@ def build_packing(pack_dir, out_dir, models, report):
     total, errors = 0, []
     # mỗi model: <model>.pdf (hướng dẫn) và/hoặc ảnh rời <model>.jpg/.png/.webp (hoặc <model>-2.jpg ...)
     IMG = {".jpg", ".jpeg", ".png", ".webp"}
-    files = sorted(p for p in pack_dir.iterdir() if p.is_file() and (p.suffix.lower() == ".pdf" or p.suffix.lower() in IMG))
+    PPT = {".pptx", ".ppt"}
+    files = sorted(p for p in pack_dir.iterdir() if p.is_file() and not p.name.startswith("~$") and (p.suffix.lower() == ".pdf" or p.suffix.lower() in IMG | PPT))
     # thư mục con mang tên model (vd PACKING\P104\P104-1.jpg): lấy các ảnh/PDF bên trong, gán cho model đó
     for d in sorted(p for p in pack_dir.iterdir() if p.is_dir() and p.name in models):
-        files += sorted(f for f in d.rglob("*") if f.is_file() and (f.suffix.lower() == ".pdf" or f.suffix.lower() in IMG))
+        files += sorted(f for f in d.rglob("*") if f.is_file() and not f.name.startswith("~$") and (f.suffix.lower() == ".pdf" or f.suffix.lower() in IMG | PPT))
     def model_of(p):
         if p.parent != pack_dir and p.parent.name in models:
             return p.parent.name
@@ -273,14 +327,28 @@ def build_packing(pack_dir, out_dir, models, report):
         if m:
             by_model.setdefault(m, []).append(f)
     for m, fs in sorted(by_model.items()):
-        pdfs = [f for f in fs if f.suffix.lower() == ".pdf"]
+        pdfs, seen_pdf = [], set()
+        for f in fs:
+            if f.suffix.lower() == ".pdf" and f.name.lower() not in seen_pdf:
+                seen_pdf.add(f.name.lower())
+                pdfs.append(f)
         pics = [f for f in fs if f.suffix.lower() in IMG]
+        ppts = [f for f in fs if f.suffix.lower() in PPT]
+        if ppts:  # PowerPoint -> ảnh từng trang, thêm vào sau ảnh của PDF
+            try:
+                ppt_imgs = [im for f in ppts for im in pptx_images(f)]
+            except Exception as e:  # noqa
+                ppt_imgs = []
+                errors.append(f"{m}: {e!r}")
+        else:
+            ppt_imgs = []
         if not pdfs:
             try:
                 from PIL import Image
                 images = [Image.open(f) for f in pics]
                 for im in images:
                     im.load()
+                images += ppt_imgs
             except Exception as e:  # noqa
                 errors.append(f"{m}: {e!r}")
                 continue
@@ -292,7 +360,7 @@ def build_packing(pack_dir, out_dir, models, report):
                 dest = out_dir / f"{m}-{i}.webp"
                 total += _save_webp(im, dest)
                 outs.append(f"PACKING_WEB/{m}-{i}.webp?v=" + hashlib.md5(dest.read_bytes()).hexdigest()[:8])  # đổi ảnh -> đổi link, trình duyệt không dùng ảnh cũ
-            result[m] = {"imgs": outs, "materials": [], "legend": [], "notes": [], "company": "", "src": ", ".join(f.name for f in pics)}
+            result[m] = {"imgs": outs, "materials": [], "legend": [], "notes": list(NOTES.get(m, [])), "company": "", "src": ", ".join(f.name for f in pics + ppts)}
             continue
         f = pdfs[0]
         try:
@@ -308,6 +376,7 @@ def build_packing(pack_dir, out_dir, models, report):
             is_guide = any("Vật liệu và quy cách" in _nfc(p.get_text()) or "HƯỚNG DẪN ĐÓNG GÓI" in _nfc(p.get_text()) for p in doc)
             images = collect_images(doc) if is_guide else render_photo_area(doc)
             doc.close()
+            images += ppt_imgs
             if pics:  # ảnh rời bổ sung cùng model
                 from PIL import Image
                 for pf in pics:
@@ -325,7 +394,7 @@ def build_packing(pack_dir, out_dir, models, report):
             dest = out_dir / f"{m}-{i}.webp"
             total += _save_webp(im, dest)
             outs.append(f"PACKING_WEB/{m}-{i}.webp?v=" + hashlib.md5(dest.read_bytes()).hexdigest()[:8])  # đổi ảnh -> đổi link, trình duyệt không dùng ảnh cũ
-        result[m] = {"imgs": outs, "materials": materials, "legend": legend, "notes": notes, "company": company, "src": ", ".join([f.name] + [x.name for x in pics])}
+        result[m] = {"imgs": outs, "materials": materials, "legend": legend, "notes": notes + NOTES.get(m, []), "company": company, "src": ", ".join([f.name] + [x.name for x in pics + ppts])}
     missing = sorted(models - set(result))
     report.append(f"Đóng gói: {len(result)}/{len(models)} model có hướng dẫn; ảnh WebP {total / 1048576:.1f} MB ({sum(len(v['imgs']) for v in result.values())} ảnh)")
     report.append("Đóng gói - model chưa có file PDF/ảnh: " + str(missing))
