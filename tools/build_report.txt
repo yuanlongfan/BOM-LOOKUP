@@ -14,7 +14,7 @@ Chưa có ảnh (0): []
 Từ điển: 869 mục. Độ phủ tên (品名): 99.9%; quy cách (規格): 99.7%
 30 cụm chưa dịch nhiều nhất: 式×10, 隱×8, 帶×7, 環×5, 質×5, 紋×4, 直×4, 順繞×4, 胞胎×4, 誼提×4, 圓×3, 金×3, 脫×3, 和×3, 另一端×3, 實×3, 溫×3, 注塑磁×2, 絕緣×2, 轉接×2, 鉚×2, 面碗公×2, 筒×2, 雜項×2, 銹鋼×2, 身×2, 面×2, 毫米×2, 自×2, 繼電器×2
 Đóng gói: 51/68 model có hướng dẫn; ảnh WebP 8.3 MB (67 ảnh)
-Đóng gói - model chưa có file PDF/ảnh: ['END52-NEW', 'F448L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'F948', 'OP119', 'OP52', 'P101', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
+Đóng gói - model chưa có file PDF/ảnh: ['END52-LIGHT', 'F448L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'F948', 'OP119', 'OP52', 'P101', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
 Đóng gói - file không khớp model nào (bỏ qua): []
 Đóng gói - có bảng vật liệu: 24 model; có chú thích số: 20 model; có lưu ý: 15 model
 Đóng gói - không có ảnh: []
@@ -25,7 +25,7 @@ Từ điển: 869 mục. Độ phủ tên (品名): 99.9%; quy cách (規格): 9
 162093L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
 BRX52: Tụ điện nằm trong bộ thu
 END52: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
-END52-NEW: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
+END52-LIGHT: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
 F510L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
 F517L: Tụ điện nằm trong mô-đun đảo chiều
 F518L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra; Tụ điện nằm trong mô-đun đảo chiều
