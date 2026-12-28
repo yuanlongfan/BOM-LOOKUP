@@ -1,20 +1,20 @@
-Số file BOM đọc được: 68/68  (overrides áp dụng: 0)
+Số file BOM đọc được: 74/74  (overrides áp dụng: 0)
 Thiếu powerCord: 0  []
 Thiếu motorLabel: 0  []
-Thiếu motorType: 1  ['F948']
-Thiếu capacitors: 1  ['F948']
-Có bộ thu: 15, có bộ phát: 15, có điều khiển tường: 13
-Không có miếng đệm mô tơ: ['162095L', 'F510L', 'F517L', 'F518L', 'F519L', 'F521L', 'F594L', 'FUL52', 'OS60']
-Không có tem dây đèn: ['F518L', 'F519L', 'F753', 'F948', 'INS54', 'INS62', 'TMPH44', 'TMPH52', 'VE58']
+Thiếu motorType: 7  ['F465L', 'F467L', 'F749L', 'F803DL', 'F888L', 'F897L', 'F948']
+Thiếu capacitors: 7  ['F465L', 'F467L', 'F749L', 'F803DL', 'F888L', 'F897L', 'F948']
+Có bộ thu: 15, có bộ phát: 16, có điều khiển tường: 13
+Không có miếng đệm mô tơ: ['162095L', 'F510L', 'F517L', 'F518L', 'F519L', 'F521L', 'F594L', 'F888L', 'FUL52', 'OS60']
+Không có tem dây đèn: ['F465L', 'F467L', 'F518L', 'F519L', 'F749L', 'F753', 'F803DL', 'F888L', 'F897L', 'F948', 'INS54', 'INS62', 'TMPH44', 'TMPH52', 'VE58']
 Tem dây đèn suy từ dây nguồn: []
 Dây nguồn số dây lạ (khác 2/3): []
 Tụ không tách được µF/V: []
-Ảnh nhúng: 68/68 model (0.5 MB); ảnh không khớp model nào: ['162057L.jpg', 'F535L.jpg', 'F581L.jpg', 'TOP52.webp']
+Ảnh nhúng: 74/74 model (0.5 MB); ảnh không khớp model nào: ['162057L.jpg', 'F535L.jpg', 'F581L.jpg', 'TOP52.webp']
 Chưa có ảnh (0): []
-Từ điển: 870 mục. Độ phủ tên (品名): 99.9%; quy cách (規格): 99.7%
-30 cụm chưa dịch nhiều nhất: 式×10, 隱×8, 帶×7, 環×5, 質×5, 紋×4, 直×4, 順繞×4, 胞胎×4, 誼提×4, 圓×3, 金×3, 脫×3, 和×3, 另一端×3, 實×3, 溫×3, 注塑磁×2, 絕緣×2, 轉接×2, 鉚×2, 面碗公×2, 筒×2, 雜項×2, 銹鋼×2, 身×2, 面×2, 毫米×2, 自×2, 繼電器×2
-Đóng gói: 51/68 model có hướng dẫn; ảnh WebP 8.3 MB (67 ảnh)
-Đóng gói - model chưa có file PDF/ảnh: ['END52-LIGHT', 'F448L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'F948', 'OP119', 'OP52', 'P101', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
+Từ điển: 870 mục. Độ phủ tên (品名): 99.8%; quy cách (規格): 99.5%
+30 cụm chưa dịch nhiều nhất: 注塑磁×13, 式×10, 圓×9, 感應器×9, 隱×8, 墨×8, 帶×7, 磁×7, 左側×6, 右側×6, 順繞×6, 溫×6, 外×6, 環×5, 質×5, 實×5, 開×5, 紋×4, 絕緣×4, 直×4, 控×4, 器×4, 出×4, 胞胎×4, 誼提×4, 金×3, 脫×3, 和×3, 另一端×3, 霧面×3
+Đóng gói: 51/74 model có hướng dẫn; ảnh WebP 8.3 MB (67 ảnh)
+Đóng gói - model chưa có file PDF/ảnh: ['END52-LIGHT', 'F448L', 'F465L', 'F467L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'F749L', 'F803DL', 'F888L', 'F897L', 'F948', 'OP119', 'OP52', 'P101', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
 Đóng gói - file không khớp model nào (bỏ qua): []
 Đóng gói - có bảng vật liệu: 24 model; có chú thích số: 20 model; có lưu ý: 15 model
 Đóng gói - không có ảnh: []
@@ -26,6 +26,8 @@ Từ điển: 870 mục. Độ phủ tên (品名): 99.9%; quy cách (規格): 9
 BRX52: Tụ điện nằm trong bộ thu
 END52: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
 END52-LIGHT: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
+F465L: Không tìm thấy tụ điện
+F467L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra; Không tìm thấy tụ điện
 F510L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
 F517L: Tụ điện nằm trong mô-đun đảo chiều
 F518L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra; Tụ điện nằm trong mô-đun đảo chiều
@@ -34,6 +36,10 @@ F565: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đ
 F566: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
 F593L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra; Tụ điện nằm trong mô-đun đảo chiều
 F594L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra; Tụ điện nằm trong mô-đun đảo chiều
+F749L: Không tìm thấy tụ điện
+F803DL: Không tìm thấy tụ điện
+F888L: Không tìm thấy tụ điện
+F897L: Không tìm thấy tụ điện
 F948: Không tìm thấy tụ điện
 M2020: Loại mô tơ suy từ cụm mô tơ – cần kiểm tra
 MER52: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
