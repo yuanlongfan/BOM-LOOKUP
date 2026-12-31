@@ -1153,7 +1153,7 @@ function showResult(it,params){
    '<button class="back" type="button">← Danh mục model</button>'+
    (nBom?'<div class="bt-tabs" role="tablist"><button type="button" class="bt-tab" role="tab" data-t="ov" aria-selected="true">Tổng quan</button><button type="button" class="bt-tab" role="tab" data-t="bom" aria-selected="false">Linh kiện BOM <span class="n">'+nBom+'</span></button>'+
      '<button type="button" class="bt-tab" role="tab" data-t="pack" aria-selected="false">Đóng gói'+(packN(it)?' <span class="n">'+packN(it)+'</span>':'')+'</button>'+
-     (noteOf(it)?'<button type="button" class="bt-tab nt-tab" role="tab" data-t="note" aria-selected="false">Chú ý</button>':'')+'</div>':'')+
+     '<button type="button" class="bt-tab'+(noteOf(it)?' nt-tab':'')+'" role="tab" data-t="note" aria-selected="false">Chú ý</button>'+'</div>':'')+
    '<div id="tabOv">'+noteBanner(it)+
    '<section class="hero bp">'+
      '<div class="stage"><p class="lbl sc">Hình ảnh sản phẩm</p><div class="frame none" id="frame"><div class="nopic">'+I.img+
@@ -1267,7 +1267,7 @@ function noteBanner(it){
   return '<div class="nt-banner"><div><b>Chú ý</b>'+noteText(N)+'</div>'+(N.imgs.length?'<button type="button" class="nt-go">Xem hình</button>':'')+'</div>';
 }
 function noteHTML(it){
-  var N=noteOf(it); if(!N) return '';
+  var N=noteOf(it); if(!N) return '<div class="pk-none">Chưa có chú ý cho model này.</div>';
   return (N.text.length?'<div class="nt-banner"><div><b>Chú ý</b>'+noteText(N)+'</div></div>':'')+
     N.imgs.map(function(u,k){return '<button type="button" class="pk-main nt-img" aria-label="Phóng to ảnh '+(k+1)+'"><img alt="Hình chú ý '+esc(it.customerModel)+'" src="'+esc(u)+'"></button>'}).join('');
 }
@@ -1610,7 +1610,7 @@ function btInit(it,params){
 }
 function btApply(params){ bt.routing=true; try{ btApply0(params) } finally{ bt.routing=false } }
 function btApply0(params){
-  var t=params&&params.get('t')==='bom'?'bom':(params&&params.get('t')==='pack'?'pack':(params&&params.get('t')==='note'&&noteOf(bt.it)?'note':'ov'));
+  var t=params&&params.get('t')==='bom'?'bom':(params&&params.get('t')==='pack'?'pack':(params&&params.get('t')==='note'?'note':'ov'));
   if(params&&params.get('q')!=null) bt.q=params.get('q'); 
   var r=params&&params.get('r'); bt.sel=(r!=null&&r!==''&&!isNaN(+r))?+r:null;
   if(bt.built){ var qi=$('#btq'); if(qi) qi.value=bt.q; $('#btx').hidden=!bt.q }

@@ -24,4 +24,4 @@ Phím tắt: `/` để nhảy vào ô tìm; trong tab BOM có thể lọc theo c
 
 ## Tab Chú ý
 
-Mỗi model cần lưu ý: tạo thư mục `NOTE\<model>\`, bỏ vào file `Note.txt` (nội dung) và ảnh `.png/.jpg`, rồi cập nhật dữ liệu. Tab chỉ hiện ở model có ghi chú.
+Mỗi model cần lưu ý: tạo thư mục `NOTE\<model>\`, bỏ vào file `Note.txt` (nội dung) và ảnh `.png/.jpg`, rồi cập nhật dữ liệu. Model chưa có ghi chú thì tab hiện "Chưa có chú ý cho model này".
