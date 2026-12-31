@@ -21,3 +21,7 @@ Phím tắt: `/` để nhảy vào ô tìm; trong tab BOM có thể lọc theo c
 ## Lưu ý
 - Dữ liệu trong file là **BOM nội bộ** (mã liệu, nhà cung cấp). Chỉ chia sẻ trong công ty.
 - Bản dịch Trung → Việt là từ điển của xưởng, các từ ghi "cần xác nhận" trong `tu_dien.csv` có thể cần chỉnh.
+
+## Tab Chú ý
+
+Mỗi model cần lưu ý: tạo thư mục `NOTE\<model>\`, bỏ vào file `Note.txt` (nội dung) và ảnh `.png/.jpg`, rồi cập nhật dữ liệu. Tab chỉ hiện ở model có ghi chú.

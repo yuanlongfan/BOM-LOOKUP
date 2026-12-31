@@ -222,6 +222,14 @@ def pptx_images(path):
     import zipfile
     from PIL import Image
     out = []
+    # trang đã xuất được lưu lại, để máy không có/không gọi được PowerPoint vẫn dựng đúng
+    cache = Path(__file__).resolve().parent / "pptx_cache" / (path.stem + "-" + hashlib.md5(path.read_bytes()).hexdigest()[:8])
+    for f in sorted(cache.glob("slide*.webp")):
+        im = Image.open(f)
+        im.load()
+        out.append(im)
+    if out:
+        return out
     tmp = Path(tempfile.mkdtemp(prefix="pk_ppt_"))
     ps = (
         "$ErrorActionPreference='Stop';"
@@ -238,6 +246,10 @@ def pptx_images(path):
             im = Image.open(f)
             im.load()
             out.append(im)
+        if out:
+            cache.mkdir(parents=True, exist_ok=True)
+            for i, im in enumerate(out, 1):
+                im.save(cache / f"slide{i:03d}.webp", "WEBP", quality=92)
     except Exception:  # noqa  (không có PowerPoint) -> ảnh nhúng
         out = []
     if not out and path.suffix.lower() == ".pptx":
