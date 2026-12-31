@@ -15,7 +15,7 @@ Từ điển: 870 mục. Độ phủ tên (品名): 99.8%; quy cách (規格): 9
 30 cụm chưa dịch nhiều nhất: 注塑磁×13, 式×10, 圓×9, 感應器×9, 隱×8, 墨×8, 帶×7, 磁×7, 左側×6, 右側×6, 順繞×6, 溫×6, 外×6, 環×5, 質×5, 實×5, 開×5, 紋×4, 絕緣×4, 直×4, 控×4, 器×4, 出×4, 胞胎×4, 誼提×4, 金×3, 脫×3, 和×3, 另一端×3, 霧面×3
 Đóng gói: 51/74 model có hướng dẫn; ảnh WebP 8.3 MB (65 ảnh)
 Đóng gói - model chưa có file PDF/ảnh: ['END52-LIGHT', 'F448L', 'F465L', 'F467L', 'F521L', 'F546', 'F547', 'F565', 'F566', 'F749L', 'F803DL', 'F888L', 'F897L', 'F948', 'OP119', 'OP52', 'P101', 'P114', 'P119', 'P211', 'P52', 'PPH52', 'S104']
-Đóng gói - file không khớp model nào (bỏ qua): []
+Đóng gói - file không khớp model nào (bỏ qua): ['F518L(2)']
 Đóng gói - có bảng vật liệu: 24 model; có chú thích số: 20 model; có lưu ý: 15 model
 Đóng gói - không có ảnh: []
 Chú ý: 1 model có ghi chú ['162092L']
