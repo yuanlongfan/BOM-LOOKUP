@@ -1,7 +1,10 @@
 """Tab "Thay đổi": đọc bảng trong CHANGE\\<model>\\*.pdf (phiếu thông báo xử lý bất thường).
 Chỉ lấy nội dung bảng thay đổi; không lấy chữ ký, không đưa file PDF gốc lên web."""
+import hashlib
+import json
 import re
 import unicodedata
+from pathlib import Path
 
 CJK = re.compile(r"[\u3400-\u9fff]")
 COLS = [("stage", "異常階段"), ("date", "修改日期"), ("desc", "異常情形描述"), ("temp", "臨時對策"),
@@ -92,12 +95,37 @@ def parse_pdf(path):
     return rows
 
 
+def _load_translated(models, change_dir, report):
+    """Phiếu dạng tự do (Excel, có hình) đã dịch sẵn: tools/thay_doi/<model>.json, ảnh ở CHANGE_WEB."""
+    root = Path(__file__).resolve().parent
+    res, folders = {}, {}
+    for f in sorted((root / "thay_doi").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        folders[d["thu_muc"].upper()] = d["file"]
+        if d["model"] not in models:
+            continue
+        src = change_dir / d["thu_muc"] / d["file"]
+        if src.exists() and hashlib.md5(src.read_bytes()).hexdigest()[:8] != d["ma_nguon"]:
+            report.append(f"Thay đổi {d['model']}: file {d['file']} đã đổi, cần dịch lại")
+        for r in d["rows"]:
+            for g in [r] + r.get("steps", []) + r.get("tests", []):
+                for im in g.get("imgs", []):
+                    im["src"] += "?v=" + hashlib.md5((root.parent / im["src"]).read_bytes()).hexdigest()[:8]
+        res[d["model"]] = d["rows"]
+    return res, folders
+
+
 def build_changes(change_dir, models, report):
-    changes = {}
+    changes, done = _load_translated(models, change_dir, report)
     if not change_dir.is_dir():
         return changes
     ids = {m.upper(): m for m in models}
     for folder in sorted(p for p in change_dir.iterdir() if p.is_dir()):
+        if folder.name.strip().upper() in done:
+            for f in folder.iterdir():
+                if f.is_file() and not f.name.startswith("~$") and f.name != done[folder.name.strip().upper()]:
+                    report.append(f"Thay đổi: file mới chưa xử lý {folder.name}\\{f.name}")
+            continue
         model = ids.get(folder.name.strip().upper())
         if not model:
             report.append(f"Thay đổi: thư mục không khớp model nào (bỏ qua): {folder.name}")

@@ -1,0 +1,70 @@
+{
+ "model": "F589",
+ "thu_muc": "F589C",
+ "file": "F589C.xlsx",
+ "ma_nguon": "5f22d92a",
+ "rows": [
+  {
+   "type": "pack",
+   "title": "Bổ sung đóng gói (F589C)",
+   "stepsTitle": {
+    "vi": "Các bước đóng gói sau cải tiến (biện pháp tạm thời, sau này sửa khuôn khay giấy)",
+    "zh": "改善方案包裝步驟（臨時對策，後續紙托改模）"
+   },
+   "steps": [
+    {
+     "vi": "Thêm miếng EPE hình chữ thập (mật độ 64 kg/m³, dày 37 mm) vào chỗ đặt đầu nối ở khay giấy dưới.",
+     "zh": "在下紙托放置接頭處增加十字形EPE（密度64kg/m³）",
+     "imgs": [
+      {
+       "src": "CHANGE_WEB/F589-1.webp",
+       "cap": "Vị trí đặt EPE"
+      },
+      {
+       "src": "CHANGE_WEB/F589-2.webp",
+       "cap": "Kích thước EPE (mm)"
+      }
+     ]
+    },
+    {
+     "vi": "Quấn tấm bìa 3 lớp 200 LBS quanh vỏ trên và vỏ dưới, mặt giấy phẳng quay vào trong, cố định chặt bằng băng keo trong.\nBOM đã có tấm bìa này, cần sửa kích thước thành 1115 × 70 mm. Mặt có vân sóng phải quay ra ngoài để không để lại vết bóng trên thân chính.",
+     "zh": "三層200磅紙板面紙朝內使用透明膠帶緊固後套進上下殼。BOM已設定（需修改尺寸為1115*70MM），紙板有排骨紋一面必須朝外，以免造成主機亮印",
+     "imgs": [
+      {
+       "src": "CHANGE_WEB/F589-3.webp",
+       "cap": "Tấm bìa quấn quanh vỏ"
+      },
+      {
+       "src": "CHANGE_WEB/F589-4.webp",
+       "cap": "Chiều mặt bìa"
+      }
+     ]
+    },
+    {
+     "vi": "Thêm tấm xốp hơi 60 × 60 gấp đôi 2 lần, khoét lỗ đường kính khoảng 40 mm ở chỗ đầu nối để đầu nối chạm vào miếng xốp đen.",
+     "zh": "增加60*60氣泡片兩次對折，接頭處挖孔。挖孔直徑約40mm，使接頭接觸到黑色泡棉",
+     "imgs": [
+      {
+       "src": "CHANGE_WEB/F589-5.webp",
+       "cap": "Lỗ khoét ở chỗ đầu nối"
+      }
+     ]
+    },
+    {
+     "vi": "Túi xốp hơi 35 × 35 của cách đóng gói cũ gấp đôi 2 lần, đặt lên trên vòng cố định mô tơ.",
+     "zh": "原包裝35*35MM氣泡袋兩次對折放置於馬達固定套上",
+     "imgs": [
+      {
+       "src": "CHANGE_WEB/F589-6.webp",
+       "cap": "Vòng cố định mô tơ"
+      },
+      {
+       "src": "CHANGE_WEB/F589-7.webp",
+       "cap": "Đặt túi xốp hơi lên trên"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

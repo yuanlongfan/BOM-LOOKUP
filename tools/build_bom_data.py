@@ -89,7 +89,8 @@ def guess_unit(code, name):
     """Đơn vị suy từ bảng mã liệu (tools/don_vi_theo_ma.csv); mã lạ: dòng '零件-' -> PCS, còn lại để trống."""
     if code in UNITS:
         return UNITS[code]
-    return "PCS" if name.startswith("零件-") else ""
+    if name == "一般線材": return "CM"
+    return "PCS" if name.startswith("零件-") or name.endswith(("-零件", "-半成品")) else ""
 
 
 # ----------------------------------------------------------------- tóm tắt đóng gói (từ BOM)
