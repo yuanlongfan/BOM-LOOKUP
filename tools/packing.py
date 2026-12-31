@@ -287,6 +287,39 @@ def _save_webp(im, dest, max_side=1400, quality=78):
     return dest.stat().st_size
 
 
+def _src_key(files):
+    return hashlib.md5(b"".join(f.read_bytes() for f in sorted(files, key=lambda f: f.name.lower()))).hexdigest()[:8]
+
+
+def _apply_edits(m, files, images, report):
+    """Ảnh đã xoay ngang / Việt hóa chữ nằm ở tools/dong_goi_sua (danh_sach.csv: anh, ma_nguon, viec = sua | bo).
+    File gốc của model đổi (mã nguồn khác) thì dùng lại ảnh gốc và báo để sửa lại."""
+    import csv
+    from PIL import Image
+    folder = Path(__file__).resolve().parent / "dong_goi_sua"
+    lst = folder / "danh_sach.csv"
+    if not lst.exists():
+        return images
+    with lst.open(encoding="utf-8-sig", newline="") as fh:
+        rows = {r["anh"]: r for r in csv.DictReader(fh) if r["anh"].rsplit("-", 1)[0] == m}
+    if not rows:
+        return images
+    key = _src_key(files)
+    if any(r["ma_nguon"] != key for r in rows.values()):
+        report.append(f"Đóng gói {m}: file gốc đã đổi, đang hiện ảnh gốc - cần xoay/Việt hóa lại: {sorted(rows)}")
+        return images
+    out = []
+    for i, im in enumerate(images, 1):
+        r = rows.get(f"{m}-{i}")
+        if r and r["viec"] == "bo":
+            continue
+        if r:
+            im = Image.open(folder / f"{m}-{i}.webp")
+            im.load()
+        out.append(im)
+    return out
+
+
 def _load_rot():
     """tools/dong_goi_xoay.csv: anh (vd GAR56-1), goc (90 = quay trái, -90 = quay phải, 180)."""
     import csv
@@ -364,6 +397,7 @@ def build_packing(pack_dir, out_dir, models, report):
             except Exception as e:  # noqa
                 errors.append(f"{m}: {e!r}")
                 continue
+            images = _apply_edits(m, fs, images, report)
             outs = []
             for i, im in enumerate(images, 1):
                 ang = ROT.get(f"{m}-{i}")
@@ -398,6 +432,7 @@ def build_packing(pack_dir, out_dir, models, report):
         except Exception as e:  # noqa
             errors.append(f"{f.name}: {e!r}")
             continue
+        images = _apply_edits(m, fs, images, report)
         outs = []
         for i, im in enumerate(images, 1):
             ang = ROT.get(f"{m}-{i}")
