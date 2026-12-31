@@ -1,5 +1,6 @@
 """Tab "Thay đổi": đọc bảng trong CHANGE\\<model>\\*.pdf (phiếu thông báo xử lý bất thường).
 Chỉ lấy nội dung bảng thay đổi; không lấy chữ ký, không đưa file PDF gốc lên web."""
+import csv
 import hashlib
 import json
 import re
@@ -115,6 +116,22 @@ def _load_translated(models, change_dir, report):
     return res, folders
 
 
+def _fill_vi(rows, name, report):
+    """Ô trong phiếu chỉ có tiếng Trung: lấy bản dịch ở tools/thay_doi/dich_bo_sung.csv (cột zh, vi)."""
+    f = Path(__file__).resolve().parent / "thay_doi" / "dich_bo_sung.csv"
+    vi = {}
+    if f.exists():
+        with open(f, encoding="utf-8-sig", newline="") as fh:
+            vi = {r["zh"].strip(): r["vi"].strip() for r in csv.DictReader(fh)}
+    for r in rows:
+        for k in ("stage", "desc", "temp", "fix"):
+            c = r.get(k)
+            if c and c["zh"] and not c["vi"]:
+                c["vi"] = vi.get(c["zh"], "")
+                if not c["vi"]:
+                    report.append(f"Thay đổi {name}: chưa có tiếng Việt: {c['zh']}")
+
+
 def build_changes(change_dir, models, report):
     changes, done = _load_translated(models, change_dir, report)
     if not change_dir.is_dir():
@@ -137,6 +154,7 @@ def build_changes(change_dir, models, report):
                 report.append(f"Thay đổi: lỗi đọc {folder.name}\\{f.name}: {e!r}")
                 continue
             if rows:
+                _fill_vi(rows, model, report)
                 changes.setdefault(model, []).extend(rows)
             else:
                 report.append(f"Thay đổi: không đọc được bảng trong {folder.name}\\{f.name}")
