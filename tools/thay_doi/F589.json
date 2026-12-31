@@ -1,68 +1,105 @@
 {
  "model": "F589",
  "thu_muc": "F589C",
- "file": "F589C.xlsx",
- "ma_nguon": "5f22d92a",
+ "file": "F589.xlsx",
+ "ma_nguon": "d4414c7b",
  "rows": [
   {
+   "stage": {
+    "vi": "Sản xuất hàng loạt",
+    "zh": "已量產出货"
+   },
+   "date": "2026/12/23",
+   "close": "2026/12/24",
+   "no": "20261224001",
+   "desc": {
+    "vi": "Thử nghiệm rơi vỡ bao bì gốc model F589 làm nứt vỡ vỏ nhựa ABS (tập trung ứng suất tại mép ống cố định motor).",
+    "zh": "F589原包裝落地測試ABS外殼破裂（破損集中於接頭圓片螺絲孔位邊緣）。"
+   },
+   "temp": {
+    "vi": "Tăng cường đóng gói bằng bìa carton 3 lớp 1015*70MM, tấm xốp hơi 60*60CM và túi xốp hơi 35*35CM.",
+    "zh": "增加十字形EPE.，1015*70MM三層紙板、60*60CM氣泡片、35*35CM氣泡袋加強包裝。"
+   },
+   "fix": {
+    "vi": "1. Tăng độ dày vỏ trên, bo góc R tại lỗ vít; lỗ vít vỏ dưới đổi sang vít tự taro.\n2. Tăng gân chịu lực cho khay giấy dưới, vị trí khớp nối thân chính đổi sang bậc đỡ chữ T.\n3. Giữ nguyên bìa carton 3 lớp 1015*70MM theo BOM + mua tại Việt Nam tấm xốp hơi 30*60CM (phủ đệm phía trên ống cố định motor).",
+    "zh": "1. 上殼加厚、螺絲孔位處改R角，下殼螺絲孔改為自攻牙。\n2. 下紙托增加加強筋，主機接頭處改為T型台階支撐。\n3. 保留BOM設定1015*70MM三層紙板 + 越南當地採購30*60CM氣泡片（覆蓋於馬達固定套上方）。〖附包裝明細〗"
+   }
+  },
+  {
    "type": "pack",
-   "title": "Bổ sung đóng gói (F589C)",
+   "title": "Cách đóng gói mới sau khi sửa khuôn khay giấy",
    "stepsTitle": {
-    "vi": "Các bước đóng gói sau cải tiến (biện pháp tạm thời, sau này sửa khuôn khay giấy)",
-    "zh": "改善方案包裝步驟（臨時對策，後續紙托改模）"
+    "vi": "Các bước đóng gói",
+    "zh": "改模結構強化與新包裝作業明細"
    },
    "steps": [
     {
-     "vi": "Thêm miếng EPE hình chữ thập (mật độ 64 kg/m³, dày 37 mm) vào chỗ đặt đầu nối ở khay giấy dưới.",
-     "zh": "在下紙托放置接頭處增加十字形EPE（密度64kg/m³）",
+     "vi": "Đặt khay giấy dưới (khuôn mới) vào thùng. Khay có thêm gân chịu lực, chỗ đầu nối thân chính ở giữa đổi thành bậc đỡ chữ T.",
+     "zh": "改模下紙托入箱：下紙托增設加強筋，中心主機接頭處改為 T 型台階支撐結構。",
      "imgs": [
       {
        "src": "CHANGE_WEB/F589-1.webp",
-       "cap": "Vị trí đặt EPE"
+       "cap": "Khay giấy dưới khuôn mới"
       },
       {
        "src": "CHANGE_WEB/F589-2.webp",
-       "cap": "Kích thước EPE (mm)"
+       "cap": "Bậc đỡ chữ T (phóng to)"
       }
      ]
     },
     {
-     "vi": "Quấn tấm bìa 3 lớp 200 LBS quanh vỏ trên và vỏ dưới, mặt giấy phẳng quay vào trong, cố định chặt bằng băng keo trong.\nBOM đã có tấm bìa này, cần sửa kích thước thành 1115 × 70 mm. Mặt có vân sóng phải quay ra ngoài để không để lại vết bóng trên thân chính.",
-     "zh": "三層200磅紙板面紙朝內使用透明膠帶緊固後套進上下殼。BOM已設定（需修改尺寸為1115*70MM），紙板有排骨紋一面必須朝外，以免造成主機亮印",
+     "vi": "Bọc thân chính bằng túi nhựa, sau đó quấn tấm bìa 3 lớp 1015 × 70 mm (đã có trong BOM) một vòng bên ngoài.",
+     "zh": "主機套膠袋後，外圍保留 BOM 設定 1015×70mm 三層紙板纏繞包覆。",
      "imgs": [
       {
        "src": "CHANGE_WEB/F589-3.webp",
-       "cap": "Tấm bìa quấn quanh vỏ"
-      },
-      {
-       "src": "CHANGE_WEB/F589-4.webp",
-       "cap": "Chiều mặt bìa"
+       "cap": "Quấn tấm bìa quanh thân chính"
       }
      ]
     },
     {
-     "vi": "Thêm tấm xốp hơi 60 × 60 gấp đôi 2 lần, khoét lỗ đường kính khoảng 40 mm ở chỗ đầu nối để đầu nối chạm vào miếng xốp đen.",
-     "zh": "增加60*60氣泡片兩次對折，接頭處挖孔。挖孔直徑約40mm，使接頭接觸到黑色泡棉",
+     "vi": "Đặt thân chính đã quấn bìa vào rãnh định vị của khay dưới. Vuốt gọn dây nguồn và để ở bên cạnh.",
+     "zh": "纏繞紙板後的主機放入下紙托定位槽，電源線理順置於側面。",
+     "imgs": [
+      {
+       "src": "CHANGE_WEB/F589-4.webp",
+       "cap": "Vị trí dây nguồn"
+      }
+     ]
+    },
+    {
+     "vi": "Đặt vòng cố định mô tơ.",
+     "zh": "馬達固定套",
      "imgs": [
       {
        "src": "CHANGE_WEB/F589-5.webp",
-       "cap": "Lỗ khoét ở chỗ đầu nối"
+       "cap": "Vòng cố định mô tơ"
       }
      ]
     },
     {
-     "vi": "Túi xốp hơi 35 × 35 của cách đóng gói cũ gấp đôi 2 lần, đặt lên trên vòng cố định mô tơ.",
-     "zh": "原包裝35*35MM氣泡袋兩次對折放置於馬達固定套上",
+     "vi": "Gấp đôi 2 lần tấm xốp hơi 30 × 60 cm (mua tại Việt Nam), phủ lên trên vòng cố định mô tơ để thân chính không bị xê dịch.",
+     "zh": "馬達固定套上方覆蓋越南採購 30×60cm 氣泡片兩次折疊後覆蓋在馬達固定套上面。",
      "imgs": [
       {
        "src": "CHANGE_WEB/F589-6.webp",
-       "cap": "Vòng cố định mô tơ"
-      },
-      {
-       "src": "CHANGE_WEB/F589-7.webp",
-       "cap": "Đặt túi xốp hơi lên trên"
+       "cap": "Phủ tấm xốp hơi lên trên"
       }
      ]
+    }
+   ],
+   "testsTitle": {
+    "vi": "Yêu cầu khi sản xuất",
+    "zh": "製程管控與作業要求"
+   },
+   "tests": [
+    {
+     "vi": "Bộ phận sản xuất: chú ý vị trí đặt dây nguồn, phải tránh bậc chữ T và đặt ở chỗ lỗ bên cạnh thân chính.",
+     "zh": "生產部：包裝需留意電源線放置位置，需避開T字台階放置於主機側面孔位處"
+    },
+    {
+     "vi": "Bộ phận QA: khi sản xuất hàng loạt lô đầu của khuôn mới, phòng thí nghiệm QA phải kiểm tra lại theo tiêu chuẩn ISTA 2A.",
+     "zh": "品保部：新改模訂單首批量產時，QA實驗室依照ISTA2A標準需重新驗證"
     }
    ]
   }
