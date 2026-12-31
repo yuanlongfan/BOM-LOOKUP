@@ -19,6 +19,7 @@ Từ điển: 870 mục. Độ phủ tên (品名): 99.8%; quy cách (規格): 9
 Đóng gói - có bảng vật liệu: 24 model; có chú thích số: 20 model; có lưu ý: 15 model
 Đóng gói - không có ảnh: []
 Chú ý: 1 model có ghi chú ['162092L']
+Thay đổi: F454L (2 mục)
 --- Cảnh báo theo model ---
 162025: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra
 162053L: Dây nguồn suy ra từ dây rời (đã loại dây nối giắc bộ đèn) – cần kiểm tra

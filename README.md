@@ -25,3 +25,7 @@ Phím tắt: `/` để nhảy vào ô tìm; trong tab BOM có thể lọc theo c
 ## Tab Chú ý
 
 Mỗi model cần lưu ý: tạo thư mục `NOTE\<model>\`, bỏ vào file `Note.txt` (nội dung) và ảnh `.png/.jpg`, rồi cập nhật dữ liệu. Model chưa có ghi chú thì tab hiện "Chưa có chú ý cho model này".
+
+## Tab Thay đổi
+
+Bỏ phiếu thông báo xử lý bất thường (PDF có chữ, không phải ảnh scan) vào `CHANGE\<model>\` rồi cập nhật dữ liệu. Tool chỉ lấy nội dung bảng, không lấy chữ ký và không đưa file PDF gốc lên.

@@ -824,10 +824,12 @@ def main():
         pack_report.append(f"Đóng gói: bỏ qua ({e}). Cần: python -m pip install pymupdf pillow")
     from notes import build_notes
     notes = build_notes(HERE.parent / "NOTE", HERE.parent / "NOTE_WEB", {i["id"] for i in items}, pack_report)
+    from changes import build_changes
+    changes = build_changes(HERE.parent / "CHANGE", {i["id"] for i in items}, pack_report)
     for it in items:
         it["packSummary"] = pack_summary(bom_rows[it["id"]])
     data["packing"] = len(pack)
-    block = ("<!--DATA-START-->\n<script>window.BOM_DATA=" + js(data) + ";window.BOM_PICS=" + js(pics) + ";window.BOM_ROWS=" + js(bom_rows) + ";window.BOM_DICT=" + js(list(dic.values())) + ";window.BOM_PY=" + js(py) + ";window.BOM_PACK=" + js(pack) + ";window.BOM_NOTE=" + js(notes) + ";</script>\n<!--DATA-END-->")
+    block = ("<!--DATA-START-->\n<script>window.BOM_DATA=" + js(data) + ";window.BOM_PICS=" + js(pics) + ";window.BOM_ROWS=" + js(bom_rows) + ";window.BOM_DICT=" + js(list(dic.values())) + ";window.BOM_PY=" + js(py) + ";window.BOM_PACK=" + js(pack) + ";window.BOM_NOTE=" + js(notes) + ";window.BOM_CHANGE=" + js(changes) + ";</script>\n<!--DATA-END-->")
     html = html_path.read_text(encoding="utf-8")
     new_html, n = re.subn(r"<!--DATA-START-->.*?<!--DATA-END-->", lambda m: block, html, flags=re.S)
     if n != 1:
