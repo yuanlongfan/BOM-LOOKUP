@@ -1304,10 +1304,10 @@ function changeHTML(it){
   function part(label,c){ return c&&(c.vi||c.zh)?'<div class="cg-part"><small>'+label+'</small>'+txt(c)+'</div>':'' }
   function meta(label,v){ return v?'<span>'+label+': <b>'+esc(v)+'</b></span>':'' }
   return L.map(function(r,k){
-    var st=r.stage||{}, sk=r.stock||{}, un=r.unit||{};
+    var st=r.stage||{};
     return '<section class="cg"><header><b>Thay đổi '+(k+1)+'</b>'+meta('Ngày sửa đổi',r.date)+meta('Ngày đóng',r.close)+meta('Số phiếu',r.no)+'</header>'+
       '<div class="cg-grid">'+part('Mô tả bất thường',r.desc)+part('Biện pháp tạm thời',r.temp)+part('Biện pháp cải thiện',r.fix)+'</div>'+
-      '<footer>'+meta('Giai đoạn',st.vi||st.zh)+meta('Hàng tồn kho',sk.vi||sk.zh)+meta('Đơn vị phụ trách',un.vi||un.zh)+'</footer></section>';
+      '<footer>'+meta('Giai đoạn',st.vi||st.zh)+'</footer></section>';
   }).join('');
 }
 
